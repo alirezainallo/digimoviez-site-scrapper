@@ -1,6 +1,8 @@
 import requests
 from bs4 import BeautifulSoup
 import re
+from bale_token import user_id
+from bale import sendMessage
 
 # لینک تلگرام
 url = 'https://t.me/s/digimoviez_site'
@@ -28,6 +30,7 @@ if response.status_code == 200:
                 link = links[0].strip()
                 # print(f"link: {link}")
                 print(link)
+                sendMessage(user_id, f"لینک جدید: {link}")
             else:
                 print(f"message: {message.text.strip()}")
             
